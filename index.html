@@ -169,6 +169,7 @@ html:not(.locked) .progress{opacity:1}
 .gate-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
 .seal-fx{position:absolute;left:37.5%;top:51.32%;width:25%;height:15.79%;border-radius:50%;pointer-events:none;transition:opacity .35s ease,transform .6s var(--ease-out)}
 .seal-fx svg{width:100%;height:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.seal-fx .seal-logo{position:absolute;z-index:1;left:17%;top:17%;width:66%;height:66%;border-radius:50%;object-fit:cover}
 .seal-fx::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid rgba(243,220,154,.85);animation:ping 2.2s var(--ease-out) infinite}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
 .seal-fx i{position:absolute;inset:0;border-radius:50%;overflow:hidden}
@@ -523,7 +524,8 @@ body.ready .inv-card{opacity:1;transform:none}
           <circle cx="120" cy="5.5" r="3" fill="url(#gGold)"/>
         </svg>
         <div class="seal-fx" aria-hidden="true">
-          <svg viewBox="0 0 60 60"><defs><clipPath id="sealLogoClip"><circle cx="30" cy="30" r="19.5"/></clipPath></defs><circle cx="30" cy="30" r="29" fill="url(#gGold)" stroke="#6e500f"/><circle cx="30" cy="30" r="24" fill="#6b1328" stroke="#fff2c6" stroke-width=".8"/><image href="logo.jpeg" x="9" y="9" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#sealLogoClip)"/><circle cx="30" cy="30" r="21" fill="none" stroke="#d4a73a" stroke-width=".7" stroke-dasharray="1.5 2"/></svg>
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="url(#gGold)" stroke="#6e500f"/><circle cx="30" cy="30" r="24" fill="#6b1328" stroke="#fff2c6" stroke-width=".8"/><circle cx="30" cy="30" r="21" fill="none" stroke="#d4a73a" stroke-width=".7" stroke-dasharray="1.5 2"/></svg>
+          <img class="seal-logo" src="logo.jpeg" alt="" draggable="false">
           <i></i>
         </div>
       </div>
