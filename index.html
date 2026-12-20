@@ -360,7 +360,7 @@ body.ready .inv-card{opacity:1;transform:none}
 .mono-wrap{--mw:clamp(150px,44vw,196px);position:relative;width:var(--mw);height:var(--mw);display:grid;place-items:center;flex:none}
 .mandala{position:absolute;inset:0;width:100%;height:100%;animation:spin 70s linear infinite}
 .monogram{position:relative;width:58%;height:58%;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:clamp(24px,7vw,30px);font-weight:600;color:var(--wine);background:#fffaf0;box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 6px #fff7f0,inset 0 0 0 7px rgba(212,167,58,.5),0 14px 30px -16px rgba(107,19,40,.5)}
-.monogram i{font-family:var(--script);font-style:normal;color:var(--gold-d);font-size:1.1em;padding:0 2px}
+.monogram img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .c-date{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.34em;color:var(--wine);padding-left:.34em}
 .flower-bed{left:0;right:0;bottom:-14px;height:130px;pointer-events:none}
 .flower-bed .rose{animation-duration:9s}
@@ -695,7 +695,7 @@ body.ready .inv-card{opacity:1;transform:none}
   <p class="c-msg rv" style="--d:.2s">and the entire Pandey family.</p>
   <div class="mono-row rv pop" style="--d:.25s">
     <svg class="ele l" id="eleL" viewBox="0 0 120 96" aria-hidden="true"></svg>
-    <div class="mono-wrap"><svg class="mandala" id="mandala" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="monogram">A<i>&amp;</i>A</div></div>
+    <div class="mono-wrap"><svg class="mandala" id="mandala" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="monogram"><img src="logo.jpeg" alt="Arushi and Aditya wedding logo" loading="lazy" decoding="async"></div></div>
     <svg class="ele r" id="eleR" viewBox="0 0 120 96" aria-hidden="true"></svg>
   </div>
   <p class="c-date rv" style="--d:.35s">23 · 01 · 2027</p>
@@ -748,12 +748,12 @@ const CONFIG = {
   address:'61, Kalyanpura, Kesar Chouraha, Muhana Road, Jaipur, Rajasthan – 302020',
   // Photo 1 is also used as the soft background behind the names.
   photos:[
-    {src:'https://picsum.photos/seed/aa-story-1/900/1125', alt:'Arushi and Aditya', caption:'Where our forever quietly began'},
-    {src:'https://picsum.photos/seed/aa-story-2/900/1125', alt:'Arushi and Aditya together', caption:'Two hearts, one beautiful journey'},
-    {src:'https://picsum.photos/seed/aa-story-3/900/1125', alt:'A happy moment', caption:'Every laugh, a little more love'},
-    {src:'https://picsum.photos/seed/aa-story-4/900/1125', alt:'A special day', caption:'In your eyes, I found my home'},
-    {src:'https://picsum.photos/seed/aa-story-5/900/1125', alt:'Hand in hand', caption:'Hand in hand, through every season'},
-    {src:'https://picsum.photos/seed/aa-story-6/900/1125', alt:'Looking ahead', caption:'And now, forever begins'}
+    {src:'Where our forever quietly began.jpeg', alt:'Arushi and Aditya — where our forever quietly began', caption:'Where our forever quietly began'},
+    {src:'Two hearts one beautiful journey.jpeg', alt:'Arushi and Aditya — two hearts, one beautiful journey', caption:'Two hearts, one beautiful journey'},
+    {src:'Every laugh, a lil more love.jpeg', alt:'Arushi and Aditya sharing a laugh', caption:'Every laugh, a little more love'},
+    {src:'In yours eyes, i found my home.jpeg', alt:'Arushi and Aditya — in your eyes, I found my home', caption:'In your eyes, I found my home'},
+    {src:'Hand in hand through every season.jpeg', alt:'Arushi and Aditya hand in hand', caption:'Hand in hand, through every season'},
+    {src:'And now forever beigns.jpeg', alt:'Arushi and Aditya — and now, forever begins', caption:'And now, forever begins'}
   ]
 };
 
