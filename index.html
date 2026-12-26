@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="locked">
 <head>
@@ -6,8 +7,16 @@
 <meta name="theme-color" content="#4a0d1c">
 <title>Arushi Weds Aditya · Wedding Invitation · 23 January 2027</title>
 <meta name="description" content="With the blessings of the Pandey and Bansal families, Arushi weds Aditya on Saturday, 23rd January 2027 at Majestic Resort, Jaipur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arushi Weds Aditya">
 <meta property="og:title" content="Arushi Weds Aditya · Wedding Invitation">
 <meta property="og:description" content="Saturday, 23rd January 2027 · Majestic Resort, Jaipur">
+<meta property="og:url" content="https://arushi-weds-aditya.netlify.app/">
+<!-- LINK PREVIEW IMAGE: put the image in the same folder as this HTML file,
+     then change only the file name after the last "/" (no spaces in the name) -->
+<meta property="og:image" content="https://arushi-weds-aditya.netlify.app/link-preview.jpg">
+<meta property="og:image:alt" content="Arushi weds Aditya · 23 January 2027">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -372,8 +381,13 @@ body.ready .inv-card{opacity:1;transform:none}
 .gallery::-webkit-scrollbar{display:none}
 .slide{flex:0 0 82%;max-width:360px;scroll-snap-align:center;transform-origin:50% 60%}
 .photo{position:relative;height:0;padding-bottom:125%;border-radius:50% 50% 18px 18px/38% 38% 18px 18px;background:#f1dfe2;box-shadow:0 22px 40px -22px rgba(107,19,40,.6),0 0 0 6px #fff,0 0 0 7.5px var(--gold)}
-.ph-clip{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 18px 18px/38% 38% 18px 18px;clip-path:inset(0 round 50% 50% 18px 18px/38% 38% 18px 18px)}
-.ph-clip img{position:absolute;top:0;left:-10%;width:120%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.ph-clip{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 18px 18px/38% 38% 18px 18px;clip-path:inset(0 round 50% 50% 18px 18px/38% 38% 18px 18px);background:#f1dfe2}
+.ph-clip img{position:absolute;max-width:none;display:block}
+.ph-bg{top:-12%;left:-12%;width:124%;height:124%;object-fit:cover;filter:blur(18px) saturate(1.15) brightness(1.04);will-change:transform}
+.ph-img{left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 0 0 2.5px rgba(255,255,255,.92),0 14px 26px -12px rgba(42,5,16,.6);opacity:0;transition:opacity .6s ease}
+.ph-img.ok{opacity:1}
+.photo.cover .ph-bg{display:none}
+.photo.cover .ph-img{border-radius:0;box-shadow:none;opacity:1}
 .chap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(107,19,40,.75);padding:5px 11px;border-radius:999px}
 .caption{font-style:italic;font-size:19px;color:var(--wine);margin-top:16px;padding:0 6px;opacity:.35;transition:opacity .5s ease}
 .slide.on .caption{opacity:1}
@@ -404,6 +418,33 @@ body.ready .inv-card{opacity:1;transform:none}
 .page:not(.live) *:not(.deco),html.locked .page *:not(.deco){animation-play-state:paused!important}
 @media (min-width:768px){.page{padding:110px 40px 96px}.closing{padding-bottom:170px}.gallery{margin:16px -40px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;transition-delay:0s!important}}
+
+/* ---------- full-screen photo viewer ---------- */
+html.lb-open{overflow:hidden}
+html.lb-open .page *:not(.deco){animation-play-state:paused!important}
+.photo{cursor:zoom-in}
+.lb-hint{font-style:italic;font-size:15px;color:var(--muted);margin-top:10px}
+.lb{position:fixed;inset:0;z-index:400;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.lb[hidden]{display:none}
+.lb::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(74,13,28,.95),rgba(18,2,7,.98));opacity:0;transition:opacity .35s ease}
+.lb.show::before{opacity:var(--bgo,1)}
+.lb.drag::before{transition:none}
+.lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top)) 12px calc(104px + env(safe-area-inset-bottom))}
+.lb-img{width:auto;height:auto;max-width:calc(100vw - 24px);max-height:calc(100vh - 180px);max-height:calc(100svh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:10px;box-shadow:0 0 0 2px rgba(243,220,154,.5),0 30px 60px -20px rgba(0,0,0,.75);-webkit-user-drag:none;will-change:transform}
+.lb-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;color:var(--gold-l);background:rgba(107,19,40,.8);box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 18px -8px rgba(0,0,0,.6);pointer-events:auto;transition:transform .4s var(--spring)}
+.lb-btn:active{transform:scale(.88)}
+.lb-top,.lb-cap,.lb-nav{opacity:0;transition:opacity .35s ease .1s,transform .4s var(--spring)}
+.lb.show .lb-top,.lb.show .lb-cap,.lb.show .lb-nav{opacity:1}
+.lb.show .lb-nav:disabled{opacity:.25}
+.lb.show.bare .lb-top,.lb.show.bare .lb-cap,.lb.show.bare .lb-nav{opacity:0}
+.lb.bare .lb-btn{pointer-events:none}
+.lb-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 0 22px;pointer-events:none}
+.lb-count{font-family:var(--script);font-size:28px;color:var(--gold-l)}
+.lb-nav{position:absolute;top:50%;margin-top:-23px}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-cap{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(24px + env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+.lb-chap{display:inline-block;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(107,19,40,.85);box-shadow:inset 0 0 0 1px rgba(212,167,58,.6);padding:5px 11px;border-radius:999px}
+.lb-cap p{font-style:italic;font-size:20px;line-height:1.3;color:#fff3d6;margin-top:8px}
 </style>
 </head>
 <body>
@@ -729,6 +770,15 @@ body.ready .inv-card{opacity:1;transform:none}
 <button class="music-btn" id="musicBtn" hidden aria-label="Pause music" aria-pressed="true"><svg aria-hidden="true"><use href="#ic-note"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ============ FULL-SCREEN PHOTO VIEWER ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt="" draggable="false"></div>
+  <div class="lb-top"><span class="lb-count" id="lbCount" aria-live="polite"></span><button class="lb-btn" id="lbX" aria-label="Close photo">×</button></div>
+  <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <div class="lb-cap"><span class="lb-chap" id="lbChap"></span><p id="lbCap"></p></div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -749,6 +799,8 @@ const CONFIG = {
   venue:'Majestic Resort',
   address:'61, Kalyanpura, Kesar Chouraha, Muhana Road, Jaipur, Rajasthan – 302020',
   // Photo 1 is also used as the soft background behind the names.
+  // Every photo is shown whole inside the arch. To make one photo fill the arch edge to edge instead,
+  // add fit:'cover' to it, and optionally focus:'50% 20%' (2nd number lower = keep more of the top).
   photos:[
     {src:'Where our forever quietly began.jpeg', alt:'Arushi and Aditya — where our forever quietly began', caption:'Where our forever quietly began'},
     {src:'Two hearts one beautiful journey.jpeg', alt:'Arushi and Aditya — two hearts, one beautiful journey', caption:'Two hearts, one beautiful journey'},
@@ -1144,12 +1196,41 @@ $('#eleR').innerHTML='<g class="flip">'+ELE()+'</g>';
   $('#mandala').innerHTML=s+'<circle r="58" fill="none" stroke="#d4a73a" stroke-width="1.2"/></g>';
 })();
 
-/* ---------- OUR STORY: arch gallery with parallax ---------- */
+/* ---------- OUR STORY: arch gallery – every photo fits whole inside the arch ---------- */
+const ARCH_RY=.38; // keep equal to the 38% in the .photo / .ph-clip border-radius
 const gal=$('#gallery'), galDots=$('#galDots');
-gal.innerHTML=CONFIG.photos.map((p,i)=>'<figure class="slide'+(i===0?' on':'')+'"><div class="photo"><div class="ph-clip"><img src="'+p.src+'" alt="'+p.alt+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async" draggable="false"></div><span class="chap">Chapter '+pad(i+1)+'</span></div><figcaption class="caption">'+p.caption+'</figcaption></figure>').join('');
+gal.innerHTML=CONFIG.photos.map((p,i)=>{
+  const lz=i<2?'eager':'lazy', cover=p.fit==='cover';
+  return '<figure class="slide'+(i===0?' on':'')+'"><div class="photo'+(cover?' cover':'')+'"><div class="ph-clip">'+
+    '<img class="ph-bg" src="'+p.src+'" alt="" aria-hidden="true" loading="'+lz+'" decoding="async" draggable="false">'+
+    '<img class="ph-img" src="'+p.src+'" alt="'+p.alt+'" loading="'+lz+'" decoding="async" draggable="false"'+(cover?' style="object-position:'+(p.focus||'50% 25%')+'"':'')+'>'+
+    '</div><span class="chap">Chapter '+pad(i+1)+'</span></div><figcaption class="caption">'+p.caption+'</figcaption></figure>';
+}).join('');
 galDots.innerHTML=CONFIG.photos.map((p,i)=>'<button aria-label="Photo '+(i+1)+'"'+(i===0?' class="on"':'')+'></button>').join('');
-const slides=$$('.slide',gal), imgs=$$('img',gal), gDots=$$('button',galDots);
-imgs.forEach(im=>im.addEventListener('error',()=>{im.style.opacity=0;}));
+const slides=$$('.slide',gal), bgs=$$('.ph-bg',gal), pics=$$('.ph-img',gal), gDots=$$('button',galDots);
+
+/* finds the biggest size at which the whole photo sits inside the arch without touching the curve */
+function fitPhoto(img){
+  const box=img.parentNode, W=box.clientWidth, H=box.clientHeight, iw=img.naturalWidth, ih=img.naturalHeight;
+  if(!W||!H||!iw||!ih) return;
+  if(box.parentNode.classList.contains('cover')){img.classList.add('ok');return;}
+  const ar=iw/ih, gap=Math.max(8,Math.round(W*.04)), rx=W/2, ry=H*ARCH_RY;
+  const curve=w=>{const x=Math.min(1,w/2/rx);return ry*(1-Math.sqrt(1-x*x));};
+  const fits=w=>H-gap-w/ar>=curve(w)+gap;
+  let lo=0, hi=W-2*gap;
+  if(fits(hi)) lo=hi; else for(let k=0;k<30;k++){const m=(lo+hi)/2; if(fits(m)) lo=m; else hi=m;}
+  const w=Math.floor(lo), h=Math.floor(w/ar), minTop=curve(w)+gap, maxTop=H-gap-h;
+  img.style.cssText='width:'+w+'px;height:'+h+'px;left:'+Math.round((W-w)/2)+'px;top:'+Math.round((minTop+maxTop)/2)+'px';
+  img.classList.add('ok');
+}
+pics.forEach((im,i)=>{
+  const run=()=>fitPhoto(im);
+  if(im.complete&&im.naturalWidth) run(); else im.addEventListener('load',run);
+  im.addEventListener('error',()=>{im.style.display='none';bgs[i].style.display='none';});
+});
+if('ResizeObserver' in window){const ro=new ResizeObserver(()=>pics.forEach(fitPhoto));$$('.photo',gal).forEach(p=>ro.observe(p));}
+else addEventListener('resize',()=>pics.forEach(fitPhoto));
+
 let gi=0, gRaf=0, galIdle=0;
 function galFx(){
   gRaf=0;
@@ -1157,7 +1238,7 @@ function galFx(){
   slides.forEach((s,i)=>{
     const d=(s.offsetLeft+s.offsetWidth/2-c)/(s.offsetWidth||1), ad=Math.abs(d);
     if(ad<bd){bd=ad;best=i;}
-    if(!reduce){const k=Math.max(-1,Math.min(1,d));s.style.transform='scale('+(1-Math.min(ad,1)*.07).toFixed(3)+') rotate('+(k*2).toFixed(2)+'deg)';imgs[i].style.transform='translate3d('+(-k*7).toFixed(2)+'%,0,0)';}
+    if(!reduce){const k=Math.max(-1,Math.min(1,d));s.style.transform='scale('+(1-Math.min(ad,1)*.07).toFixed(3)+') rotate('+(k*2).toFixed(2)+'deg)';bgs[i].style.transform='translate3d('+(-k*7).toFixed(2)+'%,0,0)';}
   });
   if(best!==gi){gi=best;slides.forEach((s,k)=>s.classList.toggle('on',k===gi));gDots.forEach((d,k)=>d.classList.toggle('on',k===gi));}
 }
@@ -1168,6 +1249,107 @@ const goSlide=i=>{const s=slides[i];gal.scrollTo({left:s.offsetLeft-(gal.clientW
 gDots.forEach((d,i)=>d.addEventListener('click',()=>{galIdle=Date.now()+9000;goSlide(i);}));
 ['pointerdown','touchstart','wheel'].forEach(ev=>gal.addEventListener(ev,()=>{galIdle=Date.now()+9000;},{passive:true}));
 setInterval(()=>{if(reduce||document.hidden||Date.now()<galIdle||!$('#story').classList.contains('live'))return;goSlide((gi+1)%slides.length);},5000);
+
+/* ---------- OUR STORY: tap a photo to view it full screen ---------- */
+const lb=$('#lb'), lbStage=$('#lbStage'), lbImg=$('#lbImg'), lbPrev=$('#lbPrev'), lbNext=$('#lbNext'), lbX=$('#lbX'), P=CONFIG.photos.length;
+let li=0, lbOn=false, lbBusy=false, lbBack=false, lbFocus=null;
+galDots.insertAdjacentHTML('afterend','<p class="lb-hint">Tap a photo to view it full screen</p>');
+const canFlip=i=>!reduce&&pics[i].classList.contains('ok')&&!pics[i].parentNode.parentNode.classList.contains('cover');
+const flipFrom=(r0,r1)=>'translate3d('+(r0.left+r0.width/2-r1.left-r1.width/2).toFixed(1)+'px,'+(r0.top+r0.height/2-r1.top-r1.height/2).toFixed(1)+'px,0) scale('+(r0.width/r1.width).toFixed(4)+','+(r0.height/r1.height).toFixed(4)+')';
+const whenReady=fn=>{if(lbImg.decode)lbImg.decode().then(fn,fn);else if(lbImg.complete)fn();else lbImg.onload=lbImg.onerror=()=>{lbImg.onload=lbImg.onerror=null;fn();};};
+const stopAnims=()=>{if(lbImg.getAnimations)lbImg.getAnimations().forEach(a=>a.cancel());};
+
+function lbSet(i){
+  li=i; const p=CONFIG.photos[i];
+  lbImg.src=p.src; lbImg.alt=p.alt;
+  $('#lbChap').textContent='Chapter '+pad(i+1);
+  $('#lbCap').textContent=p.caption;
+  $('#lbCount').textContent=(i+1)+' / '+P;
+  lbPrev.disabled=i===0; lbNext.disabled=i===P-1;
+}
+function openLb(i){
+  if(lbOn) return;
+  lbOn=lbBusy=true; lbBack=false; galIdle=Infinity; lbFocus=document.activeElement;
+  history.pushState({lb:1},'');
+  lbSet(i);
+  whenReady(()=>{
+    if(!lbOn) return;
+    lb.hidden=false; root.classList.add('lb-open'); void lb.offsetWidth; lb.classList.add('show');
+    const r0=pics[i].getBoundingClientRect(), r1=lbImg.getBoundingClientRect();
+    const a=canFlip(i)&&r0.width&&r1.width
+      ?lbImg.animate([{transform:flipFrom(r0,r1)},{transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'})
+      :lbImg.animate([{transform:'scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:reduce?1:320,easing:'ease-out'});
+    a.onfinish=()=>{lbBusy=false;};
+    try{lbX.focus({preventScroll:true});}catch(e){}
+  });
+}
+function closeLb(fromPop){
+  if(!lbOn) return;
+  if(fromPop!==true&&history.state&&history.state.lb){if(!lbBack){lbBack=true;history.back();setTimeout(()=>closeLb(true),500);}return;}
+  lbOn=false; lbBusy=true; stopAnims();
+  if(li!==gi){const s=slides[li];gal.scrollLeft=s.offsetLeft-(gal.clientWidth-s.offsetWidth)/2;galFx();}
+  const from=lbImg.style.transform||'none'; lbImg.style.transform='';
+  const r0=pics[li].getBoundingClientRect(), r1=lbImg.getBoundingClientRect();
+  const flip=canFlip(li)&&r0.width&&r1.width&&r0.bottom>0&&r0.top<innerHeight;
+  lb.classList.remove('show','bare','drag'); lb.style.removeProperty('--bgo');
+  const end=flip?{transform:flipFrom(r0,r1),opacity:1}:{transform:(from==='none'?'':from+' ')+'scale(.9)',opacity:0};
+  const a=lbImg.animate([{transform:from,opacity:1},end],{duration:reduce?1:420,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+  a.onfinish=()=>{lb.hidden=true;root.classList.remove('lb-open');a.cancel();lbBusy=false;galIdle=Date.now()+9000;if(lbFocus&&lbFocus.focus){try{lbFocus.focus({preventScroll:true});}catch(e){}}};
+}
+addEventListener('popstate',()=>{if(lbOn)closeLb(true);});
+
+function springBack(){
+  const from=lbImg.style.transform; lbImg.style.transform='';
+  lb.classList.remove('drag'); lb.style.removeProperty('--bgo');
+  if(from&&!reduce) lbImg.animate([{transform:from},{transform:'none'}],{duration:450,easing:'cubic-bezier(.34,1.56,.64,1)'});
+}
+function slideTo(i,dir){
+  if(!lbOn||lbBusy) return;
+  if(i<0||i>=P){springBack();return;}
+  lbBusy=true;
+  const from=lbImg.style.transform||'none';
+  const out=lbImg.animate([{transform:from,opacity:1},{transform:'translate3d('+(-dir*55)+'%,0,0)',opacity:0}],{duration:reduce?1:200,easing:'ease-in',fill:'forwards'});
+  out.onfinish=()=>{
+    if(!lbOn) return;
+    lbImg.style.transform=''; lbSet(i);
+    whenReady(()=>{
+      if(!lbOn) return;
+      out.cancel();
+      lbImg.animate([{transform:'translate3d('+(dir*55)+'%,0,0)',opacity:0},{transform:'none',opacity:1}],{duration:reduce?1:420,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>{lbBusy=false;};
+    });
+  };
+}
+
+/* swipe left/right = next/previous, swipe down = close, tap photo = hide/show buttons, tap outside = close */
+let lx=0,ly=0,ldx=0,ldy=0,lax=null,lDown=false;
+lbStage.addEventListener('pointerdown',e=>{if(!lbOn||lbBusy||!e.isPrimary)return;lDown=true;lx=e.clientX;ly=e.clientY;ldx=ldy=0;lax=null;});
+lbStage.addEventListener('pointermove',e=>{
+  if(!lDown) return;
+  ldx=e.clientX-lx; ldy=e.clientY-ly;
+  if(!lax&&(Math.abs(ldx)>10||Math.abs(ldy)>10)){lax=Math.abs(ldx)>Math.abs(ldy)?'x':'y';try{lbStage.setPointerCapture(e.pointerId);}catch(err){}if(lax==='y')lb.classList.add('drag');}
+  if(lax==='x'){const d=(li===0&&ldx>0)||(li===P-1&&ldx<0)?ldx*.3:ldx;lbImg.style.transform='translate3d('+d.toFixed(1)+'px,0,0)';}
+  else if(lax==='y'){const k=Math.min(1,Math.abs(ldy)/420);lbImg.style.transform='translate3d('+(ldx*.4).toFixed(1)+'px,'+ldy.toFixed(1)+'px,0) scale('+(1-k*.25).toFixed(3)+')';lb.style.setProperty('--bgo',(1-k*.8).toFixed(3));}
+});
+function lbEnd(e){
+  if(!lDown) return; lDown=false;
+  if(lax==='x'){if(ldx<-60&&li<P-1)slideTo(li+1,1);else if(ldx>60&&li>0)slideTo(li-1,-1);else springBack();}
+  else if(lax==='y'){if(Math.abs(ldy)>110)closeLb();else springBack();}
+  else if(e.type==='pointerup'){if(e.target===lbImg)lb.classList.toggle('bare');else closeLb();}
+  lax=null;
+}
+lbStage.addEventListener('pointerup',lbEnd);
+lbStage.addEventListener('pointercancel',lbEnd);
+
+lbX.addEventListener('click',closeLb);
+lbPrev.addEventListener('click',()=>slideTo(li-1,-1));
+lbNext.addEventListener('click',()=>slideTo(li+1,1));
+document.addEventListener('keydown',e=>{if(!lbOn)return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')slideTo(li+1,1);else if(e.key==='ArrowLeft')slideTo(li-1,-1);});
+
+$$('.photo',gal).forEach((ph,i)=>{
+  ph.setAttribute('role','button'); ph.tabIndex=0; ph.setAttribute('aria-label','View photo '+(i+1)+' full screen');
+  ph.addEventListener('click',()=>openLb(i));
+  ph.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i);}});
+});
 
 })();
 </script>
