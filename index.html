@@ -195,7 +195,7 @@ html:not(.locked) .progress{opacity:1}
 .embers{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ember{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6d6 0,#f2b33d 55%,transparent 72%);opacity:0;animation:ember var(--t) linear var(--dl) infinite}
 @keyframes ember{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}75%{opacity:.4}100%{transform:translate3d(var(--dx),-105vh,0);opacity:0}}
-@media (max-height:520px){.op-greet,.op-names{display:none}}
+@media (max-height:520px){.op-names{display:none}}
 
 /* ---------- PAGE: invitation ---------- */
 .invite{padding:64px 16px 70px}
@@ -544,7 +544,7 @@ html.lb-open .page *:not(.deco){animation-play-state:paused!important}
   <div class="embers" id="embers"></div>
   <svg class="rose" style="width:120px;height:120px;bottom:-30px;left:-26px;--r:15deg" aria-hidden="true"><use href="#rose"/></svg>
   <svg class="rose" style="width:110px;height:110px;bottom:-26px;right:-24px;--r:-30deg" aria-hidden="true"><use href="#rose"/></svg>
-  <p class="op-greet op-in op-fade" style="--d:.15s">Shubh Vivah<b>✦</b>23 · 01 · 2027</p>
+  <p class="op-greet op-in op-fade" style="--d:.15s">Shubh Vivah<b>✦</b></p>
   <div class="gate-wrap op-in" style="--d:.3s">
     <div class="gate-float">
       <div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the palace doors to view the invitation">
