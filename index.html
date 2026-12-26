@@ -184,6 +184,10 @@ html:not(.locked) .progress{opacity:1}
 .op-names{position:relative;z-index:3;font-family:var(--script);font-size:clamp(30px,9.2vw,44px);font-weight:700;line-height:1.15;white-space:nowrap}
 .op-names span{padding:0 .2em}
 .op-names i{font-style:normal;font-size:.8em;padding:0 .12em}
+.op-hint{position:relative;z-index:3;font-style:italic;font-size:17.5px;color:var(--gold-l)}
+.op-hint span{display:inline-flex;align-items:center;gap:8px;animation:hint 2.2s ease-in-out infinite}
+.op-hint svg{width:18px;height:18px;flex:none}
+@keyframes hint{50%{opacity:.45}}
 .embers{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ember{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6d6 0,#f2b33d 55%,transparent 72%);opacity:0;animation:ember var(--t) linear var(--dl) infinite}
 @keyframes ember{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}75%{opacity:.4}100%{transform:translate3d(var(--dx),-105vh,0);opacity:0}}
@@ -517,6 +521,7 @@ html.lb-open .page *:not(.deco){animation-play-state:paused!important}
       <ellipse cx="20" cy="30" rx="7" ry="10" fill="#1565c0"/><ellipse cx="20" cy="31" rx="4" ry="6" fill="#0b2a5b"/><ellipse cx="20" cy="30" rx="1.6" ry="2.4" fill="#4dd0e1"/>
     </symbol>
 
+    <symbol id="ic-tap" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 3A1.5 1.5 0 0 1 11 4.5V10h.6V8.6a1.4 1.4 0 0 1 2.8 0V10h.6V9.4a1.4 1.4 0 0 1 2.8 0v1.1h.4a1.4 1.4 0 0 1 1.3 1.4V15c0 3.9-2.7 6.5-6.4 6.5h-1c-2.3 0-3.8-1-5-2.8l-2.5-4.4c-.6-1-.2-2.1.7-2.5.8-.4 1.7-.1 2.3.7L8 13.2V4.5A1.5 1.5 0 0 1 9.5 3z"/></symbol>
     <symbol id="ic-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></symbol>
     <symbol id="ic-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm1 3h-2v6l5.2 3.1 1-1.6-4.2-2.5z"/></symbol>
     <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
@@ -563,6 +568,7 @@ html.lb-open .page *:not(.deco){animation-play-state:paused!important}
     </div>
   </div>
   <p class="op-names op-in op-fade" style="--d:.55s"><span class="gold-text shimmer">Arushi <i>Weds</i> Aditya</span></p>
+  <p class="op-hint op-in op-fade" style="--d:.8s"><span><svg aria-hidden="true"><use href="#ic-tap"/></svg>Tap the doors to open</span></p>
 </div>
 
 <main id="main">
@@ -899,22 +905,29 @@ const Music=(function(){
   let off=false, failed=false, resume=false, raf=0;
   const ui=on=>{btn.classList.toggle('playing',on);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'Pause music':'Play music');};
   function fade(to,ms){cancelAnimationFrame(raf);const from=a.volume,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/ms);try{a.volume=Math.max(0,Math.min(1,from+(to-from)*k));}catch(e){}if(k<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);}
-  function play(){if(failed)return;try{a.volume=0;}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{});fade(Math.max(0,Math.min(1,SONG_VOLUME)),2200);}
+  function play(){
+    if(failed)return;
+    try{a.volume=0;}catch(e){}
+    let p;
+    try{p=a.play();}catch(e){reveal();return;}
+    if(p&&p.then)p.then(()=>fade(Math.max(0,Math.min(1,SONG_VOLUME)),2200)).catch(()=>reveal());
+    else fade(Math.max(0,Math.min(1,SONG_VOLUME)),2200);
+  }
   const reveal=()=>{if(SHOW_MUTE_BUTTON&&btn.hidden){btn.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>btn.classList.add('show')));}};
   a.addEventListener('playing',()=>{ui(true);reveal();});
   a.addEventListener('pause',()=>ui(false));
   a.addEventListener('error',()=>{failed=true;btn.remove();});
   btn.addEventListener('click',e=>{e.stopPropagation();if(a.paused){off=false;play();}else{off=true;a.pause();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paused){resume=true;a.pause();}}else if(resume&&!off){resume=false;play();}});
-  return {start:play,show:reveal};
+  return {start(){reveal();play();}};
 })();
 
 /* ---------- OPENER: palace doors ---------- */
 const opener=$('#opener'), gate=$('#gate');
 let opened=false;
-function openDoors(userActivated){
+function openDoors(){
   if(opened) return; opened=true;
-  if(userActivated) Music.start(); else Music.show();
+  Music.start();
   opener.classList.add('opening');
   const r=gate.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*.58;
   sparks(cx,cy,16);
@@ -923,9 +936,8 @@ function openDoors(userActivated){
   setTimeout(()=>{root.classList.remove('locked');document.body.classList.add('ready');runInvite();},1550);
   setTimeout(()=>{opener.remove();ambient();},3300);
 }
-opener.addEventListener('click',()=>openDoors(true));
-gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDoors(true);}});
-setTimeout(()=>openDoors(false),3000);
+opener.addEventListener('click',openDoors);
+gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDoors();}});
 
 /* ---------- INVITATION: name typing (bride first, then groom) ---------- */
 $('#bgPhoto').style.backgroundImage='url("'+CONFIG.photos[0].src+'")';
